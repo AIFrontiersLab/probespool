@@ -1,0 +1,9 @@
+services:
+  multi-task-fine-tuning:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      MULTI_TASK_FINE_TUNING_CONFIG: /app/config/development.toml
+      MULTI_TASK_FINE_TUNING_HTTP__HOST: 0.0.0.0
+    volumes:
+      - ./var:/app/var

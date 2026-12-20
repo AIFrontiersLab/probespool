@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: multi-task-fine-tuning
+  namespace: multi-task-fine-tuning
+spec:
+  selector: {app.kubernetes.io/name: multi-task-fine-tuning}
+  ports: [{port: 80, targetPort: 8080}]

@@ -1,0 +1,31 @@
+flowchart LR
+  b1["Input Data"]
+  b2["Shared Encoder"]
+  b3["Task-Specific Head 1"]
+  b4["Task-Specific Head 2"]
+  b5["Task-Specific Head 3"]
+  b6["Output Predictions"]
+  b1 -->|1. Preprocess and Encode| b2
+  b2 -->|2. Feed to Task Head 1| b3
+  b2 -->|3. Feed to Task Head 2| b4
+  b2 -->|4. Feed to Task Head 3| b5
+  b3 -->|5. Generate Task 1 Output| b6
+  b4 -->|6. Generate Task 2 Output| b6
+  b5 -->|7. Generate Task 3 Output| b6
+
+flowchart TB
+  subgraph happy [Happy path]
+    h_b1["Input Data"]
+    h_b2["Shared Encoder"]
+    h_b3["Task-Specific Head 1"]
+    h_b4["Task-Specific Head 2"]
+    h_b5["Task-Specific Head 3"]
+    h_b6["Output Predictions"]
+    h_b1 --> h_b2
+    h_b2 --> h_b3
+    h_b3 --> h_b4
+    h_b4 --> h_b5
+    h_b5 --> h_b6
+  end
+  fail["Failure / abstain"]
+  h_b6 -.-> fail
